@@ -1,8 +1,8 @@
-# Playwright E2E Tests — Automation Exercise
+# Final Project Java Script automation testing course
 
 ## 1. Название проекта
 
-**Playwright E2E Tests — Automation Exercise** — проект автоматизированных E2E-тестов для проверки основных пользовательских сценариев интернет-магазина.
+**FinalProject_ITA — Automation Exercise** — проект автоматизированных E2E-тестов для проверки основных пользовательских сценариев интернет-магазина.
 
 ## 2. Описание тестируемого сайта
 
