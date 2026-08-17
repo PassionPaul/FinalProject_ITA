@@ -1,0 +1,74 @@
+name: API tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api-tests:
+    name: Run API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_ENV: test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Set up Java for Allure
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Run API tests
+        run: |
+          set -o pipefail
+          mkdir -p test-logs
+          npm run test:api 2>&1 | tee test-logs/api-tests.log
+
+      - name: Upload API reports and failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: api-test-reports-${{ github.run_id }}
+          path: |
+            playwright-report/
+            allure-results/
+            allure-report/
+            test-results/
+            test-logs/
+          if-no-files-found: ignore
+          retention-days: 14

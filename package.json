@@ -1,0 +1,42 @@
+{
+  "name": "automationexercise-product-search-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test --project=chromium",
+    "test:all-browsers": "playwright test",
+    "test:firefox": "playwright test --project=firefox",
+    "test:ui": "playwright test --project=chromium tests/ui",
+    "test:ui:firefox": "playwright test --project=firefox tests/ui",
+    "test:api": "playwright test --project=chromium tests/api",
+    "test:hybrid": "playwright test --project=chromium tests/hybrid",
+    "test:smoke": "playwright test --project=chromium --grep @smoke",
+    "test:smoke:firefox": "playwright test --project=firefox --grep @smoke",
+    "test:regression": "playwright test --project=chromium --grep @regression",
+    "test:regression:firefox": "playwright test --project=firefox --grep @regression",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:ui-mode": "playwright test --ui",
+    "test:cart": "playwright test --project=chromium --grep @cart",
+    "test:category": "playwright test --project=chromium --grep @category",
+    "test:login": "playwright test --project=chromium --grep @login",
+    "test:registration": "playwright test --project=chromium --grep @registration",
+    "test:review": "playwright test --project=chromium tests/ui/product-review.spec.js",
+    "test:search": "playwright test --project=chromium --grep @search",
+    "test:subscription": "playwright test --project=chromium tests/ui/home-subscription.spec.js",
+    "report": "playwright show-report playwright-report",
+    "report:allure:generate": "allure generate allure-results --clean -o allure-report",
+    "report:allure": "allure open allure-report",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@eslint/js": "^9.39.5",
+    "allure-commandline": "^2.43.0",
+    "allure-playwright": "^3.10.2",
+    "eslint": "^9.39.5",
+    "prettier": "3.9.6"
+  }
+}

@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Playwright and Allure reports
+playwright-report/
+allure-results/
+allure-report/
+blob-report/
+reports/
+
+# Test artifacts and logs
+test-results/
+test-logs/
+screenshots/
+videos/
+traces/
+artifacts/
+*.log
+trace.zip
+*.screenshot.png
+*.test-failed.png
+test-failed-*.png
+screenshot*.png
+junit-report.xml
+test-results.xml
+
+# Coverage and caches
+coverage/
+.nyc_output/
+.cache/
+.eslintcache
+playwright/.cache/
+
+# Temporary files and directories
+tmp/
+temp/
+.tmp/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+
+# IDE and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
